@@ -1,0 +1,57 @@
+# Build output
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Power Platform CLI
+.pac/
+*.pcfproj.user
+Solutions/**/bin/
+Solutions/**/obj/
+
+# Packed solutions are build artifacts, not source. The unpacked form under
+# src/solutions is the source of truth; a committed .zip is a merge conflict
+# nobody can read and a second version of the truth nobody can diff.
+*.zip
+!docs/**/*.zip
+
+# Deployment settings hold environment-specific connection references and
+# variable values. The templates are committed; the resolved files are not,
+# because they name environments and, in careless hands, carry secrets.
+build/deployment-settings/*.resolved.json
+
+# Test and coverage output
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coverxml
+playwright-report/
+test-results/
+
+# Editors
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.shared.json
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local overrides, by convention never committed
+*.local.json
+.env
+.env.*
+!.env.example

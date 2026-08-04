@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!--
+      Two rules are switched off for test code only, and for stated reasons:
+
+      CA1707  Underscores in member names. Test names are sentences; readability in a
+              failure report beats a naming convention meant for public API surface.
+      CA1861  Inline constant arrays. This is a micro-optimisation that would move an
+              expected-value array away from the assertion that uses it, which is the one
+              place it should be visible.
+
+      Both stay on for production code, where the reasoning does not apply.
+    -->
+    <NoWarn>$(NoWarn);CA1707;CA1861</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SolutionLint.Core\SolutionLint.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The fixture is a real unpacked solution with known defects, copied to the test output
+      so the parser is exercised against files on disk rather than against a string. Parsing
+      from a string would skip the file discovery, the line-info wiring and the relative-path
+      logic — which is most of what the parser actually does.
+    -->
+    <None Include="..\fixtures\**\*.xml"
+          Link="fixtures\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

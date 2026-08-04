@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SolutionLint.Cli</RootNamespace>
+    <AssemblyName>solution-lint</AssemblyName>
+    <Description>Command-line front end for solution-lint.</Description>
+
+    <!-- Packaged as a dotnet tool so a pipeline installs it with one line and pins a
+         version, rather than checking a binary into the repository. -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>solution-lint</ToolCommandName>
+    <PackageId>SolutionLint.Cli</PackageId>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SolutionLint.Core\SolutionLint.Core.csproj" />
+  </ItemGroup>
+
+</Project>

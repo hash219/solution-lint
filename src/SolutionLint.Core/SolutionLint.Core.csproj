@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    No package references, deliberately.
+
+    A tool that runs in a build pipeline should not drag a dependency graph into it. Every
+    package here would be a package the pipeline restores, a licence someone reviews, and a
+    CVE someone triages at an inconvenient moment. XDocument and System.Text.Json are in the
+    box and do everything this needs.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>SolutionLint.Core</RootNamespace>
+    <Description>Static analysis for unpacked Microsoft Dataverse solutions.</Description>
+  </PropertyGroup>
+
+</Project>

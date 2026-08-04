@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.0.0" SolutionPackageVersion="9.2">
+  <SolutionManifest>
+    <UniqueName>SampleSolution</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Sample Solution" languagecode="1033" />
+      <LocalizedName description="Solution exemple" languagecode="1036" />
+    </LocalizedNames>
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>samplepublisher</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Sample Publisher" languagecode="1033" />
+      </LocalizedNames>
+      <CustomizationPrefix>grf</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>10000</CustomizationOptionValuePrefix>
+    </Publisher>
+  </SolutionManifest>
+</ImportExportXml>

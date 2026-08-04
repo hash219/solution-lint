@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A deliberately imperfect solution, used as the linter's own test fixture.
+
+  Every defect below is one that reaches real solutions, and each is placed here so exactly
+  one rule reports it. If a change to a rule starts reporting a component it should not, a
+  count assertion in the test suite fails and names which rule drifted.
+
+  Expected findings:
+    SL001  grf_titleen has no French label
+    SL001  choice option 100000001 has no French label
+    SL002  new_legacyfield was created under a different publisher
+    SL003  'Programme Officer' deletes at organisation scope
+    SL004  grf_award has no description
+    SL005  choice option 200000000 is outside the publisher's value range
+    SL006  grf_notes is at the platform maximum length
+-->
+<ImportExportXml version="9.2.0.0">
+  <Entities>
+    <Entity>
+      <Name LocalizedName="Application" OriginalName="Application">grf_application</Name>
+      <EntityInfo>
+        <entity Name="grf_application">
+          <LocalizedNames>
+            <LocalizedName description="Application" languagecode="1033" />
+            <LocalizedName description="Demande" languagecode="1036" />
+          </LocalizedNames>
+          <Descriptions>
+            <Description description="A request for funding submitted to a competition." languagecode="1033" />
+            <Description description="Une demande de financement soumise à un concours." languagecode="1036" />
+          </Descriptions>
+          <IsCustomEntity>1</IsCustomEntity>
+          <attributes>
+
+            <!-- SL001: English only. The French label was never added. -->
+            <attribute PhysicalName="grf_titleen">
+              <Type>nvarchar</Type>
+              <MaxLength>200</MaxLength>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Title (English)" languagecode="1033" />
+              </displaynames>
+            </attribute>
+
+            <!-- Correct: both languages present. -->
+            <attribute PhysicalName="grf_titlefr">
+              <Type>nvarchar</Type>
+              <MaxLength>200</MaxLength>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Title (French)" languagecode="1033" />
+                <displayname description="Titre (français)" languagecode="1036" />
+              </displaynames>
+            </attribute>
+
+            <!-- SL006: left at the platform maximum. Nobody decided what this holds. -->
+            <attribute PhysicalName="grf_notes">
+              <Type>nvarchar</Type>
+              <MaxLength>4000</MaxLength>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Notes" languagecode="1033" />
+                <displayname description="Notes" languagecode="1036" />
+              </displaynames>
+            </attribute>
+
+            <!-- SL002: created in the default solution under another publisher. -->
+            <attribute PhysicalName="new_legacyfield">
+              <Type>nvarchar</Type>
+              <MaxLength>100</MaxLength>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Legacy field" languagecode="1033" />
+                <displayname description="Champ hérité" languagecode="1036" />
+              </displaynames>
+            </attribute>
+
+            <attribute PhysicalName="grf_statuscode">
+              <Type>picklist</Type>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Status" languagecode="1033" />
+                <displayname description="Statut" languagecode="1036" />
+              </displaynames>
+              <optionset Name="grf_applicationstatus" localizedName="Application status">
+                <options>
+                  <option value="100000000">
+                    <labels>
+                      <label description="Draft" languagecode="1033" />
+                      <label description="Ébauche" languagecode="1036" />
+                    </labels>
+                  </option>
+
+                  <!-- SL001: added late, English only. -->
+                  <option value="100000001">
+                    <labels>
+                      <label description="Submitted" languagecode="1033" />
+                    </labels>
+                  </option>
+
+                  <!-- SL005: allocated under a different publisher's value prefix. -->
+                  <option value="200000000">
+                    <labels>
+                      <label description="Withdrawn" languagecode="1033" />
+                      <label description="Retirée" languagecode="1036" />
+                    </labels>
+                  </option>
+                </options>
+              </optionset>
+            </attribute>
+
+          </attributes>
+        </entity>
+      </EntityInfo>
+    </Entity>
+
+    <Entity>
+      <Name LocalizedName="Award" OriginalName="Award">grf_award</Name>
+      <EntityInfo>
+        <entity Name="grf_award">
+          <LocalizedNames>
+            <LocalizedName description="Award" languagecode="1033" />
+            <LocalizedName description="Subvention" languagecode="1036" />
+          </LocalizedNames>
+          <!-- SL004: no Descriptions element at all. -->
+          <IsCustomEntity>1</IsCustomEntity>
+          <attributes>
+            <attribute PhysicalName="grf_totalamount">
+              <Type>money</Type>
+              <IsCustomField>1</IsCustomField>
+              <displaynames>
+                <displayname description="Total amount" languagecode="1033" />
+                <displayname description="Montant total" languagecode="1036" />
+              </displaynames>
+            </attribute>
+          </attributes>
+        </entity>
+      </EntityInfo>
+    </Entity>
+  </Entities>
+
+  <optionsets>
+    <optionset Name="grf_provinceorterritory" localizedName="Province or territory">
+      <options>
+        <option value="100000010">
+          <labels>
+            <label description="Ontario" languagecode="1033" />
+            <label description="Ontario" languagecode="1036" />
+          </labels>
+        </option>
+        <option value="100000011">
+          <labels>
+            <label description="Quebec" languagecode="1033" />
+            <label description="Québec" languagecode="1036" />
+          </labels>
+        </option>
+      </options>
+    </optionset>
+  </optionsets>
+
+  <Roles>
+    <Role Name="Programme Officer">
+      <RolePrivileges>
+        <!-- Fine: reading everything is what the role is for. -->
+        <RolePrivilege name="prvReadgrf_application" level="Global" />
+        <!-- SL003: organisation-scoped delete, almost certainly one click too far. -->
+        <RolePrivilege name="prvDeletegrf_application" level="Global" />
+        <!-- Fine: scoped to the business unit. -->
+        <RolePrivilege name="prvWritegrf_award" level="Local" />
+      </RolePrivileges>
+    </Role>
+
+    <Role Name="Peer Reviewer">
+      <RolePrivileges>
+        <RolePrivilege name="prvReadgrf_application" level="Basic" />
+      </RolePrivileges>
+    </Role>
+  </Roles>
+</ImportExportXml>
